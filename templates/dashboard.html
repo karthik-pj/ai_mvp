@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Support Co-Pilot{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="hero-section">
+        <h1>AI Customer Support Co-Pilot</h1>
+        <p>Hybrid human + AI support across all channels</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Multi-Channel Support</h3>
+            <p>Email, Chat, WhatsApp, CRM integrations</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>RAG Powered</h3>
+            <p>Retrieval-Augmented Generation for accurate responses</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>Smart Escalation</h3>
+            <p>Automated human escalation when needed</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>Knowledge Base</h3>
+            <p>Continuous learning from company data</p>
+        </div>
+    </div>
+    
+    <div class="actions-section">
+        <button onclick="initializeSystem()" class="btn btn-primary">Initialize Sample Data</button>
+        <a href="{{ url_for('chat_interface') }}" class="btn btn-secondary">Try Chat Demo</a>
+    </div>
+    
+    <div class="knowledge-section">
+        <h3>Knowledge Base Management</h3>
+        <div class="add-knowledge">
+            <textarea id="knowledgeText" placeholder="Add new knowledge base entry..."></textarea>
+            <button onclick="addToKnowledgeBase()" class="btn btn-primary">Add to Knowledge Base</button>
+        </div>
+    </div>
+</div>
+
+<script>
+async function initializeSystem() {
+    const response = await fetch('/api/init', { method: 'POST' });
+    const result = await response.json();
+    alert(result.message);
+}
+
+async function addToKnowledgeBase() {
+    const text = document.getElementById('knowledgeText').value;
+    if (!text) {
+        alert('Please enter some text');
+        return;
+    }
+    
+    const response = await fetch('/api/knowledge/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text })
+    });
+    
+    const result = await response.json();
+    if (result.success) {
+        alert('Added to knowledge base!');
+        document.getElementById('knowledgeText').value = '';
+    } else {
+        alert('Error: ' + result.error);
+    }
+}
+</script>
+{% endblock %}

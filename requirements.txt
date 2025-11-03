@@ -1,0 +1,11 @@
+flask
+qdrant-client
+groq
+python-dotenv
+sentence-transformers
+requests
+python-multipart
+PyPDF2
+python-docx
+pdfplumber
+werkzeug
